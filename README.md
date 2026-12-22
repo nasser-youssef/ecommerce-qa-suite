@@ -1,5 +1,7 @@
 # E-commerce QA suite
 
+![Python](https://img.shields.io/badge/Python-0D1117?style=flat-square&logo=python&logoColor=00E5FF) ![Selenium](https://img.shields.io/badge/Selenium_WebDriver-0D1117?style=flat-square&logo=selenium&logoColor=00E5FF) ![pytest](https://img.shields.io/badge/pytest-0D1117?style=flat-square&logo=pytest&logoColor=00E5FF) ![cases](https://img.shields.io/badge/cases-42-0D1117?style=flat-square) ![tests](https://img.shields.io/badge/tests-8_green-0D1117?style=flat-square)
+
 Manual and automated testing for an e-commerce web application: catalogue, search, product page, cart, checkout, orders and the API behind them.
 
 ## What is here
