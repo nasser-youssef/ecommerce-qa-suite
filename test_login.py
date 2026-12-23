@@ -1,7 +1,5 @@
 """Login behaviour."""
 
-from selenium.webdriver.support import expected_conditions as EC
-
 from inventory_page import InventoryPage
 
 
@@ -20,3 +18,19 @@ def test_wrong_password_shows_error(login_page):
 def test_locked_out_user_is_refused(login_page):
     login_page.login("locked_out_user", "secret_sauce")
     assert "locked out" in login_page.error_message()
+
+
+def test_empty_username_is_reported(login_page):
+    login_page.login("", "secret_sauce")
+    assert "Username is required" in login_page.error_message()
+
+
+def test_empty_password_is_reported(login_page):
+    login_page.login("standard_user", "")
+    assert "Password is required" in login_page.error_message()
+
+
+def test_error_banner_is_visible(login_page):
+    login_page.login("standard_user", "wrong_password")
+    error = login_page.find(login_page.ERROR)
+    assert error.is_displayed()

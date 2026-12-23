@@ -12,6 +12,7 @@ All entries below were reproduced on the public demo store the automated suite r
 | DEF-006 | Catalogue | Sorting throws a JavaScript alert and does nothing | High | High | Open |
 | DEF-007 | Catalogue | Product prices differ from the catalogue | High | High | Open |
 | DEF-008 | Catalogue | Add to cart button overflows its product card | Low | Low | Open |
+| DEF-009 | Performance | Catalogue takes over six seconds on the slow practice account | Medium | Medium | Open |
 
 ---
 
@@ -144,3 +145,22 @@ All entries below were reproduced on the public demo store the automated suite r
 **Expected:** the button sits inside the card, aligned with the others.
 
 **Actual:** the button's right edge lands at 1182px against a card edge at 1163px, so it overflows the card and breaks the grid alignment.
+
+
+---
+
+## DEF-009 - Catalogue takes over six seconds on the slow practice account
+
+**Severity:** Medium **Priority:** Medium **Account:** performance_glitch_user
+
+**Steps**
+
+1. Log in as `performance_glitch_user`.
+2. Time the journey from the login page to a rendered product list.
+
+**Expected:** the catalogue renders inside the three seconds the standard account takes.
+**Actual:** 6.4 s, and every later navigation in the journey is slow in the same way.
+
+**Impact:** a customer on this path abandons the basket before the catalogue paints. The same journey as `standard_user` takes about one second, so the delay is the account's data path, not the network.
+
+**Evidence:** `test_practice_accounts.py::test_performance_account_loads_the_catalogue_quickly`, pinned as an expected failure.

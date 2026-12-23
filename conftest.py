@@ -38,3 +38,20 @@ def inventory_page(login_page):
     from inventory_page import InventoryPage
 
     return InventoryPage(login_page.driver)
+
+
+@pytest.fixture
+def shop(driver):
+    """Log in and land on the product list; returns the inventory page object."""
+
+    def _login(username=USERNAME, password=PASSWORD):
+        page = LoginPage(driver)
+        page.open(BASE_URL)
+        page.login(username, password)
+        from inventory_page import InventoryPage
+
+        inventory = InventoryPage(driver)
+        inventory.wait.until(lambda browser: "inventory.html" in browser.current_url)
+        return inventory
+
+    return _login
